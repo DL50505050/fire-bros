@@ -12,9 +12,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Fire Bros">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2026-12-29.3">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=2026-12-29.3">
-<link rel="manifest" href="./manifest.webmanifest?v=2026-12-29.3">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2026-12-30.1">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=2026-12-30.1">
+<link rel="manifest" href="./manifest.webmanifest?v=2026-12-30.1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,500;1,700;1,900&display=swap">
@@ -543,7 +543,7 @@ body.fallback-moving::after{content:none;}
 <noscript><p>Please enable JavaScript to use Fire Bros.</p></noscript>
 <script>
 "use strict";
-const APP_VERSION = "2026-12-29.3";
+const APP_VERSION = "2026-12-30.1";
 const STORAGE_KEY = "fire-bros-state-v1";
 const BACKUP_KEY = "fire-bros-state-backup-v1";
 const SEED = [{"id":"demo-1","customer":"Demo Customer A","address":"2865 Gainesway Court","productId":"quarter","productName":"Quarter cord","quantity":1,"woodType":"Oak","stacking":true,"deliveryDate":"","deliveryWindow":"Afternoon \u00b7 1\u20134 PM","price":null,"paidStatus":"due","dueDate":"","paymentMethod":"","lastPaidDate":"","notes":"Stack behind the garage","paused":false,"pausedReason":"","done":false,"isDemo":true},{"id":"demo-2","customer":"Demo Customer B","address":"2860 Gainesway Court","productId":"bundle","productName":"Bundle","quantity":3,"woodType":"Hickory","stacking":false,"deliveryDate":"","deliveryWindow":"Morning \u00b7 9 AM\u201312 PM","price":null,"paidStatus":"paid","dueDate":"","paymentMethod":"Zelle","lastPaidDate":"","notes":"Leave by the side gate","paused":false,"pausedReason":"","done":false,"isDemo":true},{"id":"demo-3","customer":"Demo Customer C","address":"2875 Gainesway Court","productId":"half","productName":"Half cord","quantity":1,"woodType":"","stacking":true,"deliveryDate":"","deliveryWindow":"Flexible","price":null,"paidStatus":"due","dueDate":"","paymentMethod":"","lastPaidDate":"","notes":"Reschedule with customer","paused":true,"pausedReason":"Out of town \u2014 skip for now","done":false,"isDemo":true},{"id":"demo-4","customer":"Demo Customer D","address":"2880 Gainesway Court","productId":"full","productName":"Full cord","quantity":1,"woodType":"Mixed hardwood","stacking":true,"deliveryDate":"","deliveryWindow":"Afternoon \u00b7 1\u20134 PM","price":null,"paidStatus":"overdue","dueDate":"","paymentMethod":"","lastPaidDate":"","notes":"Cover the wood after stacking","paused":false,"pausedReason":"","done":false,"isDemo":true}];
@@ -573,10 +573,49 @@ function markupLogos(){
  document.querySelectorAll(".brand-mark,.hero-art").forEach((n,i)=>{if(!n.firstElementChild)n.innerHTML=logo().replace(/FIRELOGO/g,"firelogo"+i);});
  document.querySelectorAll("[data-icon]").forEach(n=>{n.insertAdjacentHTML("afterbegin",icon(n.dataset.icon));n.removeAttribute("data-icon");});
 }
+const PRICING_VERSION=1;
 function defaultProducts(){
- return [{id:"bundle",name:"Bundle",price:null},{id:"quarter",name:"Quarter cord",price:null},{id:"half",name:"Half cord",price:null},{id:"full",name:"Full cord",price:null}];
+ return [
+  {id:"bundle",name:"Firewood bundle",price:8},
+  {id:"five-bundle",name:"5-bundle pack",price:35},
+  {id:"porch",name:"Porch stack",price:115},
+  {id:"face",name:"Face cord",price:260},
+  {id:"half",name:"Half cord",price:375},
+  {id:"full",name:"Full cord",price:700}
+ ];
 }
-function initial(){return {schema:1,revision:0,savedAt:0,orders:clone(SEED),products:defaultProducts(),stackingPrice:null,seenSeeds:SEED.map(o=>o.id),history:[]};}
+function productDetail(p){
+ const def=defaultProducts().find(x=>x.id===p.id);
+ if(!def||def.name!==p.name)return "";
+ const included=state.stackingPrice===0;
+ if(p.id==="porch")return included?"1/8 cord · stacked by your door":"1/8 cord · delivered locally";
+ if(p.id==="face")return included?"1/3 cord · delivered and stacked":"1/3 cord · delivered locally";
+ if(["face","half","full"].includes(p.id))return included?"Delivered and stacked":"Delivered locally";
+ return "Delivered locally";
+}
+function migratePricingData(d){
+ const oldNames={bundle:"Bundle",half:"Half cord",full:"Full cord"};
+ const remaining=d.products.filter(p=>!(p.id==="quarter"&&p.name==="Quarter cord"&&p.price===null));
+ const result=[];
+ defaultProducts().forEach(def=>{
+  const i=remaining.findIndex(p=>p.id===def.id);
+  if(i<0){result.push(def);return;}
+  const p=remaining.splice(i,1)[0];
+  if(p.price===null)p.price=def.price;
+  if(oldNames[p.id]&&p.name===oldNames[p.id])p.name=def.name;
+  result.push(p);
+ });
+ d.products=[...result,...remaining];
+ if(d.stackingPrice===null)d.stackingPrice=0;
+}
+function migratePricing(s){
+ if(!s||s.pricingVersion===PRICING_VERSION)return false;
+ migratePricingData(s);
+ s.history.forEach(h=>migratePricingData(h.data));
+ s.pricingVersion=PRICING_VERSION;
+ return true;
+}
+function initial(){return {schema:1,pricingVersion:PRICING_VERSION,revision:0,savedAt:0,orders:clone(SEED),products:defaultProducts(),stackingPrice:0,seenSeeds:SEED.map(o=>o.id),history:[]};}
 const moneyOK = v => v===null || (typeof v==="number" && Number.isFinite(v) && v>=0 && v<=1000000);
 function valid(s){
  try{
@@ -627,6 +666,7 @@ function db(mode,value){
  return Promise.race([op,new Promise(resolve=>setTimeout(()=>resolve(null),1500))]);
 }
 let state=readLocal() || initial();
+migratePricing(state);
 let view="deliveries", previousView="deliveries", payOrder=null;
 let dateFilter="all", travelMode="drive", billFilter="all", billMode="customers", search="";
 let editingNote=null;
@@ -687,7 +727,7 @@ function persist(){
 }
 function syncExternal(){
  const other=readLocal();
- if(other && other.revision>state.revision){state=other;return true;}
+ if(other && other.revision>state.revision){state=other;if(migratePricing(state))persist();return true;}
  return false;
 }
 function change(label,fn,coalesce=null,rerender=true){
@@ -912,12 +952,12 @@ function priceValue(v){return v===null?"":String(v);}
 function renderSettings(){
  const demoCount=state.orders.filter(o=>o.isDemo).length;
  return '<div class="panel-title"><h2>Products &amp; prices</h2><p class="sub">Set your prices here. Changes save automatically.</p></div>'+
- '<div class="notice">Prices haven\'t been decided yet. Leave a price blank to show <strong>Ask for price</strong> to customers.</div>'+
+ '<div class="notice">All prices include local delivery in the neighborhood. Edit any product or price here. Leave a price blank to show <strong>Ask for price</strong> to customers.</div>'+
  state.products.map(p=>'<div class="card"><div class="product-setting"><label class="field"><span>Product</span><input data-product="'+esc(p.id)+'" data-field="name" value="'+esc(p.name)+'" maxlength="60" required></label>'+
  '<label class="field"><span>Price per unit</span><span class="price-input"><input type="number" inputmode="decimal" min="0" max="1000000" step="0.01" data-product="'+esc(p.id)+'" data-field="price" value="'+priceValue(p.price)+'" placeholder="—"></span></label>'+
- btn("×","removeproduct",p.id,"",'aria-label="Remove '+esc(p.name)+'" '+(state.products.length===1?"disabled":""))+'</div></div>').join("")+
+ btn("×","removeproduct",p.id,"",'aria-label="Remove '+esc(p.name)+'" '+(state.products.length===1?"disabled":""))+'</div>'+(productDetail(p)?'<p class="hint" style="margin:9px 0 0">'+esc(productDetail(p))+'</p>':"")+'</div>').join("")+
  btn(icon("plus")+"Add product","addproduct","","")+
- '<div class="card section-gap"><label class="field"><span>Stacking fee per order</span><span class="price-input"><input id="stacking-price" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" value="'+priceValue(state.stackingPrice)+'" placeholder="—"></span></label><p class="hint">Enter $0 if stacking is included. Leave blank until you decide.</p></div>'+
+ '<div class="card section-gap"><label class="field"><span>Stacking fee per order</span><span class="price-input"><input id="stacking-price" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" value="'+priceValue(state.stackingPrice)+'" placeholder="—"></span></label><p class="hint">Stacking starts at $0 because it is included in the porch stack and cord prices. Enter an amount to charge extra.</p></div>'+
  '<div class="card"><h3 style="font-size:17px;margin-bottom:7px">Fill unpriced orders</h3><p class="hint">Changing these prices affects new orders. Existing order prices stay the same. Use this to fill in orders that don\'t have a price yet.</p><div style="margin-top:12px">'+btn("Apply to unpriced orders","applyprices","","")+'</div></div>'+
  '<div class="section-gap panel-title"><h2>Data &amp; settings</h2><p class="sub">Saved only on this device and browser. It doesn\'t sync between phones.</p></div>'+
  '<div class="card stack">'+btn("Export backup","export")+btn("Import backup","import")+'<input type="file" id="import-file" accept="application/json,.json" hidden>'+
@@ -937,7 +977,7 @@ function renderCustomer(){
   (o.woodType?'<p class="sub">'+esc(o.woodType)+'</p>':"")+(o.stacking?'<p class="sub">Includes stacking</p>':"")+
   '<strong>'+esc(o.paidStatus==="paid"?"Paid":o.price===null?"Price TBD":money(o.price))+'</strong><p class="sub">'+(o.paidStatus==="paid"?"Thank you — this order is paid.":o.price===null?"We'll confirm your price.":"Amount due")+'</p></section>';
  }else{
-  html+='<section class="card compact-menu"><div class="menu-list">'+state.products.map(p=>'<div><span>'+esc(p.name)+'</span><strong class="'+(p.price===null?"unset":"")+'">'+esc(p.price===null?"Ask for price":money(p.price))+'</strong></div>').join("")+
+  html+='<section class="card compact-menu"><div class="menu-list">'+state.products.map(p=>'<div><span>'+esc(p.name)+(productDetail(p)?'<small style="display:block;font-size:12px;margin-top:2px;opacity:.8">'+esc(productDetail(p))+'</small>':'')+'</span><strong class="'+(p.price===null?"unset":"")+'">'+esc(p.price===null?"Ask for price":money(p.price))+'</strong></div>').join("")+
   '<div><span>Stacking service</span><strong class="'+(state.stackingPrice===null?"unset":"")+'">'+esc(state.stackingPrice===null?"Ask for price":state.stackingPrice===0?"Included":money(state.stackingPrice)+" per order")+'</strong></div></div></section>';
  }
  html+='<p class="sub" style="text-align:center;margin:15px 0 11px">Scan either code with your phone camera to pay.</p>'+
@@ -1122,7 +1162,7 @@ function orderForm(existing=null,repeat=false){
   o.deliveryDate=today();o.deliveryWindow="Flexible";o.price=calculated(p.id,1,false);
   o.paidStatus="due";o.dueDate="";o.paymentMethod="";o.lastPaidDate="";o.done=false;o.paused=false;o.pausedReason="";o.isDemo=false;
  }
- let products=state.products.map(p=>[p.id,p.name+(p.price===null?"":" — "+money(p.price))]);
+ let products=state.products.map(p=>[p.id,p.name+(p.price===null?"":" — "+money(p.price))+(productDetail(p)&&p.id!=="bundle"&&p.id!=="five-bundle"?" ("+productDetail(p).toLowerCase()+")":"")]);
  if(!state.products.some(p=>p.id===o.productId))products.push([o.productId,o.productName+" (previous product)"]);
  const windows=["Flexible","Morning · 9 AM–12 PM","Afternoon · 1–4 PM","Evening · 4–7 PM"];
  if(o.deliveryWindow&&!windows.includes(o.deliveryWindow))windows.push(o.deliveryWindow);
@@ -1249,7 +1289,7 @@ function complete(o,done){
 }
 
 function exportData(){
- const payload=JSON.stringify({app:"Fire Bros",exportedAt:new Date().toISOString(),data:dataOnly()},null,2);
+ const payload=JSON.stringify({app:"Fire Bros",exportedAt:new Date().toISOString(),pricingVersion:PRICING_VERSION,data:dataOnly()},null,2);
  const url=URL.createObjectURL(new Blob([payload],{type:"application/json"}));
  const a=document.createElement("a");a.href=url;a.download="fire-bros-backup-"+today()+".json";document.body.append(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -1318,7 +1358,7 @@ document.addEventListener("change",async e=>{
    const parsed=JSON.parse(await file.text());
    if(parsed.app!=="Fire Bros"||!validData(parsed.data))throw new Error("Invalid backup");
    confirmDialog("Import this backup?","This replaces all orders, products, and prices on this device with "+parsed.data.orders.length+" orders from the backup. You can undo it.","Import backup",()=>{
-    change("import backup",()=>{Object.assign(state,clone(parsed.data));state.seenSeeds=[...new Set([...state.seenSeeds,...SEED.map(s=>s.id)])];});toast("Backup imported",true);
+    change("import backup",()=>{Object.assign(state,clone(parsed.data));if(parsed.pricingVersion!==PRICING_VERSION)migratePricingData(state);state.pricingVersion=PRICING_VERSION;state.seenSeeds=[...new Set([...state.seenSeeds,...SEED.map(s=>s.id)])];});toast("Backup imported",true);
    });
   }catch(err){toast("Couldn't import that file. Choose a Fire Bros backup.");}
   t.value="";
@@ -1594,6 +1634,7 @@ async function start(){
  const backup=await db("readonly");
  const restored=newest(local,backup&&valid(backup)?backup:null);
  if(restored)state=restored;
+ const pricingMigrated=migratePricing(state);
  ready=true;
  try{
   const saved=JSON.parse(sessionStorage.getItem("fire-bros-view")||"null");
@@ -1610,7 +1651,7 @@ async function start(){
   const attempt=previousAttempt();
   if(attempt&&attempt.version===APP_VERSION)sessionStorage.removeItem(UPDATE_KEY);
  }catch(e){}
- if(!restored)persist();else showSaved();
+ if(!restored||pricingMigrated)persist();else showSaved();
  render();
  $("app").inert=false;
  if("serviceWorker" in navigator){
