@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Fire Bros · Firewood delivery dashboard">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0B0D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fire Bros">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,500;1,700;1,900&display=swap">
+<title>Fire Bros · Firewood Delivery</title>
+<style>
+:root{color-scheme:dark;--bg:#0B0B0D;--surface:#17171b;--surface2:#211e20;--text:#fff;--muted:#b1abb0;--line:rgba(255,255,255,.10);--red:#E0262B;--orange:#FF8A3D;--green:#6ee7a8}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 Roboto,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 90% 480px at 100% -4%,rgba(224,38,43,.25),transparent 70%),radial-gradient(ellipse 70% 400px at -15% 30%,rgba(255,110,40,.08),transparent 70%)}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.4;cursor:default}
+button,a,input,select,textarea,summary{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+h1,h2,h3,h4,p,dl,dd{margin:0}h1,h2,h3,.sport{font-weight:900;font-style:italic;letter-spacing:-.035em;text-transform:uppercase}
+svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:680px;margin:auto;min-height:100dvh;padding:calc(14px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(110px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:18px}
+.toolgroup{display:flex;gap:7px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:9px 14px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.055);font-weight:700;font-size:14px;text-decoration:none;color:#fff;transition:transform .15s,background .2s,border-color .2s;line-height:1.2}
+.btn:active{transform:scale(.97)}.btn svg{width:17px;height:17px}
+.btn.small{min-height:34px;padding:7px 10px;font-size:12px;border-radius:10px}
+.btn.primary{background:linear-gradient(135deg,#ed3336,#c91420);border-color:rgba(255,120,100,.4);box-shadow:0 6px 22px rgba(224,38,43,.22),inset 0 1px 0 rgba(255,255,255,.2)}
+.btn.danger{color:#ff8c8c;border-color:rgba(224,38,43,.4);background:rgba(224,38,43,.1)}
+.btn:hover:not(:disabled){border-color:rgba(255,255,255,.3)}
+.saved{display:inline-flex;align-items:center;gap:7px;color:#c0bbbe;font-size:12px;min-width:0}
+.saved-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 9px rgba(110,231,168,.6);flex:none}
+.saved.pulse .saved-dot{animation:pulse .6s ease}.saved.error{color:#ff938b}.saved.error .saved-dot{background:var(--red)}
+@keyframes pulse{50%{transform:scale(1.8)}}
+.brand{display:flex;align-items:center;gap:13px;margin:4px 0 20px}
+.brand-mark{width:64px;height:64px;flex:none;filter:drop-shadow(0 4px 18px rgba(224,38,43,.45))}
+.brand-mark svg{width:100%;height:100%}
+.kicker{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#ffad80;margin-bottom:3px}
+h1{font-size:49px;line-height:.9;letter-spacing:-.055em;text-transform:uppercase}
+h1 em{font-style:italic;color:var(--red);text-shadow:0 0 35px rgba(224,38,43,.25)}
+.brand-sub{font-size:12px;color:var(--muted);margin-top:7px;letter-spacing:.02em}
+.hero{position:relative;overflow:hidden;border:1px solid rgba(255,89,65,.32);border-radius:24px;padding:19px;background:linear-gradient(125deg,rgba(132,24,28,.78),rgba(48,19,20,.92) 43%,rgba(25,23,26,.96));box-shadow:0 15px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.1)}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(125deg,transparent 0 13px,rgba(255,255,255,.025) 13px 14px);mask-image:linear-gradient(90deg,transparent,black)}
+.hero-art{position:absolute;right:-23px;top:-30px;width:180px;height:180px;opacity:.13;transform:rotate(14deg);pointer-events:none}
+.hero-art svg{width:100%;height:100%}
+.hero>*:not(.hero-art){position:relative}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hero .eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#ffb596;font-weight:700}
+.hero h2{font-size:29px;line-height:1.05;margin-top:5px}
+.percent{font-size:48px;line-height:1;font-weight:900;font-style:italic;letter-spacing:-.06em;color:white}
+.percent small{font-size:23px;color:#ff9e70;letter-spacing:-.03em}
+.bar{height:9px;background:rgba(0,0,0,.4);border-radius:99px;overflow:hidden;margin:17px 0 13px;border:1px solid rgba(255,255,255,.05)}
+.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#e0262b,#ff8a3d);box-shadow:0 0 15px #ff6b35;transition:width .45s ease}
+.hero-bottom{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#e0d6d5;flex-wrap:wrap}.hero-bottom strong{color:#fff}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.13);margin-top:15px;padding-top:14px}
+.hero-stats div+div{border-left:1px solid rgba(255,255,255,.13);padding-left:14px}
+.hero-stats strong{display:block;font-size:20px;font-weight:900;font-style:italic;line-height:1.1}
+.hero-stats span{display:block;font-size:11px;color:#c9bfbf;margin-top:3px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0 23px}.quick .btn{min-height:48px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.section-head h2{font-size:25px;line-height:1.1}.muted{color:var(--muted)}.sub{color:var(--muted);font-size:13px;margin-top:5px}
+select,input:not([type=checkbox]):not([type=radio]),textarea{width:100%;min-width:0;background:#101012;border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:11px 12px;min-height:44px;font-size:16px;color:#fff}
+select option{background:#19191d}textarea{resize:vertical;min-height:78px}
+input::placeholder,textarea::placeholder{color:#827c80}
+.route-controls{display:flex;gap:8px;margin-bottom:15px}.route-controls select{min-height:40px;padding:7px 10px;font-size:13px}
+.route-controls .grow{flex:1.4;min-width:0}.route-controls .travel-select{flex:1;min-width:0}
+.origin{display:flex;align-items:center;gap:9px;color:#c8c0c1;font-size:12px;margin:0 0 4px}.origin>span:first-child{display:grid;place-items:center;width:27px;height:27px;border:1px solid rgba(255,138,61,.35);border-radius:50%;background:rgba(224,38,43,.12);color:var(--orange)}.origin svg{width:14px;height:14px}
+.stops{list-style:none;padding:0;margin:0 0 0 13px;border-left:1px dashed rgba(255,111,76,.3)}
+.stop-item{padding-left:16px;position:relative;overflow:hidden;transition:opacity .4s ease,max-height .4s ease,padding .4s ease,transform .4s ease}
+.stop-item.fading{opacity:0;transform:translateX(18px);padding-top:0;padding-bottom:0}
+.travel{display:flex;gap:6px;align-items:center;padding:10px 0 8px;color:#aaa3a6;font-size:11px}.travel svg{width:13px;height:13px;color:var(--orange)}
+.stop{position:relative;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(36,34,38,.96),rgba(22,21,24,.96));box-shadow:0 7px 20px rgba(0,0,0,.18);backdrop-filter:blur(12px);transition:.25s}
+.stop.next{border-color:rgba(224,38,43,.55);box-shadow:0 0 0 1px rgba(224,38,43,.05),0 8px 28px rgba(224,38,43,.08)}
+.stop-main{display:flex;align-items:flex-start;gap:11px;padding:15px 14px 10px}
+.check{width:29px!important;height:29px;min-height:29px;appearance:none;flex:none;border:2px solid #777075;border-radius:9px;background:rgba(0,0,0,.2);margin:2px 0 0;display:grid;place-content:center;cursor:pointer}
+.check:checked{background:var(--red);border-color:var(--red);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 4 4L19 6'/%3E%3C/svg%3E");background-size:22px;background-position:center;background-repeat:no-repeat}
+.stop.done{opacity:.48}.stop.done h3{text-decoration:line-through}
+.details{min-width:0;flex:1;overflow-wrap:anywhere}
+.title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.stop h3,.bill h3{font-size:19px;line-height:1.13;text-transform:none;letter-spacing:-.025em}
+.step{font-size:11px;font-weight:900;font-style:italic;color:#ff9a68;background:rgba(224,38,43,.12);padding:4px 7px;border-radius:7px;flex:none}
+.customer{color:#c4bec1;font-size:13px;margin-top:5px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;line-height:1;font-weight:700;letter-spacing:.04em;padding:4px 7px;border-radius:6px;border:1px solid var(--line);vertical-align:middle;white-space:nowrap;font-style:normal}
+.demo{color:#ffc18e;background:rgba(255,138,61,.1);border-color:rgba(255,138,61,.3);text-transform:uppercase}
+.paid{color:#83e8b5;background:rgba(80,200,140,.09);border-color:rgba(80,200,140,.23)}
+.due{color:#ffd17a;background:rgba(255,190,70,.09);border-color:rgba(255,190,70,.25)}
+.overdue{color:#ff8585;background:rgba(224,38,43,.14);border-color:rgba(255,80,80,.4)}
+.neutral{color:#c8c2c5;background:rgba(255,255,255,.04)}
+.product{font-size:14px;font-weight:700;margin-top:12px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;color:#bdb6b9;font-size:12px;margin-top:7px}
+.meta span{display:inline-flex;align-items:center;gap:4px}.meta svg{width:13px;height:13px}
+.note{margin-top:11px;padding:9px 11px;border-radius:10px;background:rgba(0,0,0,.25);border-left:2px solid rgba(255,138,61,.55);font-size:12px;color:#d2ccce;white-space:pre-wrap;overflow-wrap:anywhere}
+.note b{color:#ffac7b;font-size:10px;text-transform:uppercase;letter-spacing:.08em;margin-right:6px}
+.stop-foot{display:flex;justify-content:space-between;align-items:center;gap:7px;padding:0 14px 12px;flex-wrap:wrap}
+.stop-foot .left{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.actions{display:flex;gap:5px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid rgba(255,255,255,.07)}
+.actions .btn{flex:1;padding-left:6px;padding-right:6px}
+.inline-note{padding:0 14px 13px}.inline-note label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}
+.empty{padding:26px 18px;text-align:center;border:1px dashed rgba(255,255,255,.18);border-radius:18px;background:rgba(255,255,255,.025);margin-top:12px}
+.empty h3{font-size:22px;margin-bottom:6px}.empty p{font-size:13px;color:var(--muted)}
+.secondary-list{margin-top:17px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025);padding:0 12px}
+.secondary-list>summary{cursor:pointer;padding:14px 0;font-weight:700;font-size:13px;list-style-position:inside}
+.secondary-list>summary .count{color:var(--orange);margin-left:5px}
+.mini-list{display:grid;gap:10px;padding-bottom:12px}
+.nav{position:fixed;z-index:20;bottom:0;left:0;right:0;padding:8px max(12px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));background:rgba(15,14,17,.88);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-top:1px solid var(--line)}
+.nav-inner{max-width:650px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.nav button{position:relative;border:0;background:transparent;color:#a9a3a7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:53px;border-radius:13px;font-size:11px;font-weight:700;padding:5px 2px}
+.nav button[aria-current=page]{color:#fff;background:linear-gradient(180deg,rgba(224,38,43,.26),rgba(224,38,43,.10))}
+.nav button[aria-current=page] svg{color:#ff6654}
+.nav .nav-badge{position:absolute;top:1px;right:calc(50% - 25px);background:var(--red);color:white;border-radius:20px;font-size:9px;min-width:16px;height:16px;display:grid;place-items:center;padding:0 4px}
+footer{text-align:center;color:#928b8f;font-size:11px;margin-top:25px;line-height:1.7}footer strong{color:#ff8d60;font-style:italic}
+.panel-title{margin:3px 0 16px}.panel-title h2{font-size:32px;line-height:1}
+.card{background:linear-gradient(145deg,#222024,#171619);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
+.stat{padding:14px;border-radius:16px;background:#19181c;border:1px solid var(--line)}
+.stat strong{display:block;font-size:26px;line-height:1.1;font-weight:900;font-style:italic}.stat span{font-size:12px;color:var(--muted)}
+.stat.red strong{color:#ff7770}.stat.green strong{color:var(--green)}
+.filters{display:flex;gap:6px;overflow-x:auto;padding:0 0 12px;scrollbar-width:none}
+.filters button{white-space:nowrap;border:1px solid var(--line);background:#18171b;border-radius:99px;padding:8px 13px;font-size:12px;font-weight:700;color:#c5bfc2}
+.filters button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
+.search{margin-bottom:10px}
+.bill-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bill-grid dt{font-size:11px;color:var(--muted);margin-bottom:3px}.bill-grid dd{font-size:13px;font-weight:500}
+.bill .actions,.card>.actions{padding:10px 0 0;border:0}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.notice{padding:12px 14px;border:1px solid rgba(255,138,61,.25);background:rgba(255,138,61,.07);border-radius:14px;color:#e5c8b6;font-size:12px;margin-bottom:14px;line-height:1.5}
+.notice strong{color:#ffbc8e}
+.price-input{position:relative}.price-input:before{content:"$";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}.price-input input{padding-left:27px}
+.product-setting{display:grid;grid-template-columns:1.35fr 1fr auto;gap:8px;align-items:end}
+.field{display:block;min-width:0}.field>span,.label{display:block;font-size:12px;font-weight:700;color:#d1cbce;margin-bottom:6px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.full{grid-column:1/-1}
+.hint{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.45}
+.customer-order{padding:13px 0;border-top:1px solid var(--line);margin-top:13px}
+.customer-order:last-child{padding-bottom:0}
+dialog{width:calc(100% - 20px);max-width:560px;max-height:calc(100dvh - 20px);padding:0;border:1px solid rgba(255,255,255,.16);border-radius:22px;background:#171619;color:white;box-shadow:0 25px 100px #000;margin:auto}
+dialog::backdrop{background:rgba(0,0,0,.76);backdrop-filter:blur(5px)}
+.dialog-inner{padding:20px 16px}.dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:10px}.dialog-head h2{font-size:26px}
+.close{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#252326;font-size:22px;display:grid;place-items:center;flex:none}
+.dialog-actions{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}.dialog-actions .btn{flex:1}
+.segment{display:grid;grid-template-columns:1fr 1fr;gap:8px}.segment label{position:relative;cursor:pointer}.segment input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.segment span{display:block;text-align:center;padding:12px;border:1px solid var(--line);border-radius:12px;background:#101012;font-size:14px}.segment input:checked+span{border-color:var(--red);background:rgba(224,38,43,.2);font-weight:700}.segment input:focus-visible+span{outline:2px solid var(--orange)}
+.error-text{color:#ff9690;font-size:13px;margin-top:10px}
+.toast{position:fixed;z-index:50;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#302a2c;border:1px solid rgba(255,255,255,.17);border-radius:14px;padding:11px 15px;box-shadow:0 10px 30px #0008;font-size:13px;width:max-content;max-width:calc(100% - 24px);display:flex;align-items:center;gap:14px;transition:.2s}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}.toast button{border:0;background:none;color:#ff9d6c;font-weight:700;padding:3px}
+.pay-intro{text-align:center;margin:16px 0 22px}.pay-intro .brand-mark{margin:0 auto 14px}.pay-intro h1{font-size:40px}.pay-intro p.sub{margin-top:10px}
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.price-option{padding:14px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.22)}
+.price-option span{display:block;color:#c8c1c3;font-size:12px;margin-bottom:5px}.price-option strong{font-size:23px;font-weight:900;font-style:italic}.price-option strong.unset{font-size:15px;font-style:normal;font-weight:500;color:#c8c1c3}
+.payment-card{background:#fff;color:#111;border-radius:22px;padding:20px 16px 16px;margin-bottom:13px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.payment-card h2{font-size:27px;color:#111}.payment-card .payment-name{font-weight:700;margin-top:7px}.payment-card .payment-detail{color:#555;font-size:14px;margin-top:2px}
+.payment-card img{display:block;width:100%;max-width:290px;height:auto;margin:12px auto 0}
+.payment-card .btn{color:#222;background:#f3f3f3;border-color:#ddd;margin-top:10px}
+.zelle{border-top:5px solid #6d1ed4}.venmo{border-top:5px solid #008cff}
+.pay-amount{text-align:center;background:linear-gradient(130deg,#6d1d20,#251719);border-color:rgba(224,38,43,.45)}
+.pay-amount strong{display:block;font-size:43px;line-height:1.1;font-weight:900;font-style:italic;margin-top:5px}
+.customer-view .wrap{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+.spin svg{animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.stack{display:grid;gap:10px}.stack .btn{width:100%}
+.return{display:flex;align-items:center;gap:8px;margin-top:15px;color:var(--muted);font-size:12px}
+.section-gap{margin-top:24px}
+@media(min-width:620px){.wrap{padding-top:26px}.brand-mark{width:76px;height:76px}h1{font-size:60px}}
+@media(max-width:350px){.product-setting{grid-template-columns:1fr 1fr}.product-setting>.btn{grid-column:1/-1}.stop-main{padding:12px 10px 8px}h1{font-size:40px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.wrap{overflow-x:clip}
+.toolbar{margin-bottom:12px}
+.saved{white-space:nowrap;font-size:11px}
+.btn{white-space:nowrap}
+.brand{margin-bottom:15px}
+.brand-mark{width:57px;height:57px}
+h1{font-size:45px}
+.hero{padding:16px}
+.hero h2{font-size:27px}
+.percent{font-size:43px}
+.bar{margin:12px 0 10px}
+.hero-stats{margin-top:12px;padding-top:11px}
+.quick{margin:11px 0 19px}
+.price-input input{padding-left:30px}
+select,input[type=date]{appearance:none;-webkit-appearance:none}
+select{padding-right:28px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23c8c0c1' stroke-width='1.8'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;background-size:14px}
+input[type=date]{min-height:44px;text-align:left}
+input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.8);margin-left:auto}
+dialog{overflow-x:hidden;left:0;right:0}
+.form-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pay-intro{margin:8px 0 15px}
+.pay-intro .brand-mark{width:48px;height:48px;margin-bottom:9px}
+.pay-intro h1{font-size:37px}
+.pay-intro .sub{margin-top:6px}
+.payment-card{padding:16px 14px 14px}
+.payment-card img{margin-top:9px;max-width:265px}
+
+.pay-header{margin-bottom:13px}
+.pay-header h1{font-size:39px}
+.compact-menu{padding:8px 14px}
+.menu-list>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.menu-list>div:last-child{border:0}
+.menu-list span{color:#d5cfd1;overflow-wrap:anywhere}
+.menu-list strong{font-size:15px;font-weight:900;font-style:italic;text-align:right}
+.menu-list strong.unset{font-size:12px;font-style:normal;font-weight:500;color:var(--muted)}
+.pay-card-head{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:10px}
+.payment-card .pay-card-head .payment-name{font-size:13px;margin-top:2px}
+.payment-card .pay-card-head .payment-detail{font-size:12px;margin:0}
+.payment-card .pay-card-head h2{font-size:24px;line-height:1}
+.pay-card-head .btn{margin:0}
+.pay-card-head + img{margin-top:10px}
+.price-input > input{padding-left:30px!important}
+</style>
+</head>
+<body>
+<div class="wrap" id="app" inert>
+<div id="admin">
+<div class="toolbar">
+<span class="saved" role="status"><span class="saved-dot"></span>Auto-save on</span>
+<div class="toolgroup">
+<button type="button" class="btn small" data-action="undo" data-icon="undo">Undo last</button>
+<button type="button" class="btn small" id="refresh" data-action="refresh" data-icon="refresh"><span>Refresh</span></button>
+</div>
+</div>
+<p class="notice" id="refresh-error" role="alert" hidden></p>
+<header class="brand">
+<div class="brand-mark"></div>
+<div><div class="kicker">Firewood Delivery</div><h1>FIRE <em>BROS</em></h1><p class="brand-sub">One team. One shared delivery route.</p></div>
+</header>
+<main id="panel"></main>
+<footer id="footer"></footer>
+</div>
+<section id="payment-view" aria-label="Customer payment screen" hidden></section>
+</div>
+<nav class="nav" id="nav" aria-label="Dashboard sections"><div class="nav-inner">
+<button type="button" data-view="deliveries" data-icon="truck" aria-current="page">Deliveries</button>
+<button type="button" data-view="billing" data-icon="wallet">Billing<span class="nav-badge" id="nav-badge" hidden></span></button>
+<button type="button" data-view="settings" data-icon="tag">Prices</button>
+<button type="button" data-view="customer" data-icon="qr">Show Customer</button>
+</div></nav>
+<dialog id="dialog" aria-label="Fire Bros dialog"></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="announcer" class="sr-only" aria-live="polite"></div>
+<noscript><p>Please enable JavaScript to use Fire Bros.</p></noscript>
+<script>
+"use strict";
+const APP_VERSION = "2026-12-29.1";
+const STORAGE_KEY = "fire-bros-state-v1";
+const BACKUP_KEY = "fire-bros-state-backup-v1";
+const SEED = [{"id":"demo-1","customer":"Demo Customer A","address":"2865 Gainesway Court","productId":"quarter","productName":"Quarter cord","quantity":1,"woodType":"Oak","stacking":true,"deliveryDate":"","deliveryWindow":"Afternoon \u00b7 1\u20134 PM","price":null,"paidStatus":"due","dueDate":"","paymentMethod":"","lastPaidDate":"","notes":"Stack behind the garage","paused":false,"pausedReason":"","done":false,"isDemo":true},{"id":"demo-2","customer":"Demo Customer B","address":"2860 Gainesway Court","productId":"bundle","productName":"Bundle","quantity":3,"woodType":"Hickory","stacking":false,"deliveryDate":"","deliveryWindow":"Morning \u00b7 9 AM\u201312 PM","price":null,"paidStatus":"paid","dueDate":"","paymentMethod":"Zelle","lastPaidDate":"","notes":"Leave by the side gate","paused":false,"pausedReason":"","done":false,"isDemo":true},{"id":"demo-3","customer":"Demo Customer C","address":"2875 Gainesway Court","productId":"half","productName":"Half cord","quantity":1,"woodType":"","stacking":true,"deliveryDate":"","deliveryWindow":"Flexible","price":null,"paidStatus":"due","dueDate":"","paymentMethod":"","lastPaidDate":"","notes":"Reschedule with customer","paused":true,"pausedReason":"Out of town \u2014 skip for now","done":false,"isDemo":true},{"id":"demo-4","customer":"Demo Customer D","address":"2880 Gainesway Court","productId":"full","productName":"Full cord","quantity":1,"woodType":"Mixed hardwood","stacking":true,"deliveryDate":"","deliveryWindow":"Afternoon \u00b7 1\u20134 PM","price":null,"paidStatus":"overdue","dueDate":"","paymentMethod":"","lastPaidDate":"","notes":"Cover the wood after stacking","paused":false,"pausedReason":"","done":false,"isDemo":true}];
+const HOME = { house: 2850, street: "gainesway court" };
+const $ = id => document.getElementById(id);
+const clone = v => JSON.parse(JSON.stringify(v));
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => "o-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,9);
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const paths = {
+ refresh:'<path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>',
+ undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 21h.01M18 20h3"/>',
+ truck:'<path d="M2 6h12v11H2zM14 10h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',
+ home:'<path d="m3 11 9-8 9 8v10H3z"/><path d="M9 21v-7h6v7"/>',
+ wallet:'<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18M16 14h2"/>',
+ tag:'<path d="M20 13 13 20l-10-10V3h7z"/><circle cx="7.5" cy="7.5" r="1"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/>',
+ back:'<path d="m15 18-6-6 6-6"/>',
+ walk:'<circle cx="13" cy="4" r="2"/><path d="m9 21 3-7 3 3v4M7 12l3-5 4 2 3 3M12 14l1-7"/>'
+};
+const icon = name => '<svg viewBox="0 0 24 24" aria-hidden="true">'+paths[name]+'</svg>';
+const logo = () => '<svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="FIRELOGO" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff9a43"/><stop offset="1" stop-color="#e0262b"/></linearGradient></defs><rect width="128" height="128" rx="29" fill="#1c1112"/><rect x="1.5" y="1.5" width="125" height="125" rx="27.5" fill="none" stroke="#ff5a3c" stroke-opacity=".5" stroke-width="3"/><path d="M68 13c5 25 31 30 31 56 0 23-15 36-35 36S29 91 29 71c0-15 9-27 19-35-1 16 5 21 9 23 8-15 12-28 11-46z" fill="url(#FIRELOGO)"/><path d="M65 57c3 13 16 17 16 28 0 11-7 17-17 17s-17-7-17-17c0-10 10-15 18-28z" fill="#ffd28b"/><g transform="rotate(-15 64 108)"><rect x="22" y="96" width="82" height="17" rx="8.5" fill="#a85e36" stroke="#1c1112" stroke-width="3"/><ellipse cx="101" cy="104.5" rx="6" ry="8" fill="#f1c598"/></g><g transform="rotate(15 64 108)"><rect x="22" y="96" width="82" height="17" rx="8.5" fill="#ce7e48" stroke="#1c1112" stroke-width="3"/><ellipse cx="27" cy="104.5" rx="6" ry="8" fill="#f1c598"/><ellipse cx="27" cy="104.5" rx="2.5" ry="4" fill="none" stroke="#a85e36" stroke-width="1.5"/></g></svg>';
+function markupLogos(){
+ document.querySelectorAll(".brand-mark,.hero-art").forEach((n,i)=>{n.innerHTML=logo().replace(/FIRELOGO/g,"firelogo"+i);});
+ document.querySelectorAll("[data-icon]").forEach(n=>{n.insertAdjacentHTML("afterbegin",icon(n.dataset.icon));n.removeAttribute("data-icon");});
+}
+function defaultProducts(){
+ return [{id:"bundle",name:"Bundle",price:null},{id:"quarter",name:"Quarter cord",price:null},{id:"half",name:"Half cord",price:null},{id:"full",name:"Full cord",price:null}];
+}
+function initial(){return {schema:1,revision:0,savedAt:0,orders:clone(SEED),products:defaultProducts(),stackingPrice:null,seenSeeds:SEED.map(o=>o.id),history:[]};}
+const moneyOK = v => v===null || (typeof v==="number" && Number.isFinite(v) && v>=0 && v<=1000000);
+function valid(s){
+ try{
+ return !!s && s.schema===1 && Number.isFinite(s.revision) && Array.isArray(s.orders) && Array.isArray(s.products) && Array.isArray(s.seenSeeds) && Array.isArray(s.history) && moneyOK(s.stackingPrice) &&
+ s.products.length>0 && new Set(s.products.map(p=>p.id)).size===s.products.length &&
+ s.products.every(p=>p && typeof p.id==="string" && typeof p.name==="string" && moneyOK(p.price)) &&
+ new Set(s.orders.map(o=>o.id)).size===s.orders.length &&
+ s.orders.every(o=>o && ["id","customer","address","productId","productName","woodType","deliveryDate","deliveryWindow","dueDate","paymentMethod","lastPaidDate","notes","pausedReason"].every(k=>typeof o[k]==="string") &&
+ Number.isInteger(o.quantity) && o.quantity>0 && o.quantity<=9999 && moneyOK(o.price) && ["paid","due","overdue"].includes(o.paidStatus) &&
+ typeof o.stacking==="boolean" && typeof o.paused==="boolean" && typeof o.done==="boolean" &&
+ ["", "Zelle","Venmo","Cash","Check"].includes(o.paymentMethod)) &&
+ s.history.every(h=>h && typeof h.label==="string" && validData(h.data));
+ }catch(e){return false;}
+}
+function validData(d){
+ return !!d && Array.isArray(d.orders) && Array.isArray(d.products) && Array.isArray(d.seenSeeds) &&
+ valid({schema:1,revision:0,savedAt:0,...d,history:[]});
+}
+function parseState(raw){try{const s=JSON.parse(raw);return valid(s)?s:null;}catch(e){return null;}}
+function newest(a,b){if(!a)return b;if(!b)return a;return b.revision>a.revision?b:a;}
+function readLocal(){
+ let a=null,b=null;
+ try{a=parseState(localStorage.getItem(STORAGE_KEY));}catch(e){}
+ try{b=parseState(localStorage.getItem(BACKUP_KEY));}catch(e){}
+ return newest(a,b);
+}
+let dbPromise;
+function db(mode,value){
+ if(!dbPromise)dbPromise=new Promise(resolve=>{
+  try{
+   const r=indexedDB.open("fire-bros-deliveries",1);
+   r.onupgradeneeded=()=>r.result.createObjectStore("state");
+   r.onsuccess=()=>resolve(r.result);
+   r.onerror=()=>resolve(null);
+   r.onblocked=()=>resolve(null);
+  }catch(e){resolve(null);}
+ });
+ const op=dbPromise.then(database=>new Promise(resolve=>{
+  if(!database){resolve(null);return;}
+  try{
+   const t=database.transaction("state",mode);
+   const store=t.objectStore("state");
+   const r=mode==="readonly"?store.get("current"):store.put(value,"current");
+   t.oncomplete=()=>resolve(mode==="readonly"?(r.result||null):true);
+   t.onerror=()=>resolve(null);t.onabort=()=>resolve(null);
+  }catch(e){resolve(null);}
+ }));
+ return Promise.race([op,new Promise(resolve=>setTimeout(()=>resolve(null),1500))]);
+}
+let state=readLocal() || initial();
+let view="deliveries", previousView="deliveries", payOrder=null;
+let dateFilter="all", travelMode="drive", billFilter="all", billMode="customers", search="";
+let editingNote=null;
+let lastEdit=null;
+let toastTimer;
+let ready=false;
+const fading=new Map();
+
+function today(){
+ const p=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+ const g=t=>p.find(x=>x.type===t).value;
+ return g("year")+"-"+g("month")+"-"+g("day");
+}
+function day(v){
+ if(!v)return "Not scheduled";
+ const d=new Date(v+"T12:00:00");
+ if(Number.isNaN(d.getTime()))return v;
+ return d.toLocaleDateString("en-US",{month:"short",day:"numeric",...(v.slice(0,4)!==today().slice(0,4)?{year:"numeric"}:{})});
+}
+function money(v){return v===null || v===undefined ? "Price not set" : new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",minimumFractionDigits:Number.isInteger(v)?0:2,maximumFractionDigits:2}).format(v);}
+function status(o){return o.paidStatus!=="paid" && (o.paidStatus==="overdue" || (o.dueDate && o.dueDate<today())) ? "overdue" : o.paidStatus;}
+function owed(o){return status(o)==="paid" ? 0 : o.price;}
+function demo(o){return o.isDemo?'<span class="badge demo">Demo</span>':"";}
+function payBadge(o){const s=status(o);return '<span class="badge '+s+'">'+({paid:"Paid",due:"Due",overdue:"Overdue"}[s])+'</span>';}
+function find(id){return state.orders.find(o=>o.id===id);}
+function productText(o){return o.quantity+" × "+o.productName;}
+function schedule(o){return (o.deliveryDate?day(o.deliveryDate):"Not scheduled")+(o.deliveryWindow?" · "+o.deliveryWindow:"");}
+function customerKey(o){return o.customer.trim().toLowerCase()+(o.isDemo?"|demo":"|real");}
+function summary(orders){
+ const r={collected:0,owed:0,overdue:0,unknown:0,paid:0,unpaid:0};
+ orders.forEach(o=>{
+  if(status(o)==="paid"){r.paid++;r.collected+=o.price||0;}
+  else{r.unpaid++;if(o.price===null)r.unknown++;else{r.owed+=o.price;if(status(o)==="overdue")r.overdue+=o.price;}}
+ });
+ return r;
+}
+function dataOnly(s=state){return clone({orders:s.orders,products:s.products,stackingPrice:s.stackingPrice,seenSeeds:s.seenSeeds});}
+
+function showSaved(ok=true){
+ const time=state.savedAt?new Date(state.savedAt).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/New_York"}):"";
+ document.querySelectorAll(".saved").forEach(n=>{
+  n.classList.toggle("error",!ok);
+  n.innerHTML='<span class="saved-dot"></span>'+(!ok?"Couldn't save — export a backup":time?"Saved · "+esc(time):"Auto-save on");
+ });
+}
+function persist(){
+ state.savedAt=Date.now();
+ state.revision=Math.max(Date.now(),state.revision+1);
+ const raw=JSON.stringify(state);
+ let ok=false;
+ try{localStorage.setItem(STORAGE_KEY,raw);ok=true;}catch(e){}
+ try{localStorage.setItem(BACKUP_KEY,raw);ok=true;}catch(e){}
+ db("readwrite",clone(state)).then(saved=>{if(!ok && !saved)showSaved(false); else if(!ok && saved)showSaved(true);});
+ showSaved(ok);
+ if(ok){document.querySelectorAll(".saved").forEach(n=>{n.classList.remove("pulse");void n.offsetWidth;n.classList.add("pulse");});}
+ updateUndo();
+ return ok;
+}
+function syncExternal(){
+ const other=readLocal();
+ if(other && other.revision>state.revision){state=other;return true;}
+ return false;
+}
+function change(label,fn,coalesce=null,rerender=true){
+ if(!ready)return;
+ syncExternal();
+ const before=dataOnly();
+ fn();
+ if(!coalesce || !lastEdit || lastEdit.key!==coalesce || Date.now()-lastEdit.at>2500){
+   state.history.push({label,data:before});
+   state.history=state.history.slice(-15);
+ }
+ lastEdit=coalesce?{key:coalesce,at:Date.now()}:null;
+ persist();
+ // If storage is full because of undo history, retry without older undo entries.
+ let stored=null;try{stored=parseState(localStorage.getItem(STORAGE_KEY));}catch(e){}
+ if(!stored || stored.revision<state.revision){
+   state.history=state.history.slice(-1);
+   persist();
+ }
+ if(rerender)render();else updateUndo();
+}
+function undo(){
+ syncExternal();
+ const h=state.history.pop();
+ if(!h){toast("Nothing to undo");return;}
+ Object.assign(state,h.data);
+ lastEdit=null;
+ for(const t of fading.values())clearTimeout(t);
+ fading.clear();
+ editingNote=null;
+ persist();render();
+ toast("Undid: "+h.label,false);
+}
+function updateUndo(){document.querySelectorAll("[data-action=undo]").forEach(b=>b.disabled=!state.history.length);}
+function toast(message,withUndo=false){
+ const t=$("toast");
+ t.innerHTML="<span>"+esc(message)+"</span>"+(withUndo?'<button type="button" data-action="undo">Undo</button>':"");
+ // A top-layer dialog covers normal fixed elements; attach toast to the active dialog.
+ const host=document.querySelector("dialog[open]") || document.body;
+ if(t.parentElement!==host)host.append(t);
+ t.classList.add("show");
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>t.classList.remove("show"),3200);
+}
+function streetName(s){
+ const abbr={ct:"court",crt:"court",st:"street",rd:"road",dr:"drive",ln:"lane",ave:"avenue",cir:"circle",pl:"place",blvd:"boulevard",ter:"terrace",trl:"trail",pkwy:"parkway"};
+ const w=String(s||"").toLowerCase().replace(/[.,]/g," ").trim().split(/\s+/);
+ if(w.length>1&&abbr[w[w.length-1]])w[w.length-1]=abbr[w[w.length-1]];
+ return w.join(" ");
+}
+function parseAddress(address){
+ const first=String(address).split(",")[0].trim();
+ const m=first.match(/^(\d+)\s+(.+)$/);
+ return m?{house:Number(m[1]),street:streetName(m[2])}:{house:NaN,street:streetName(first)};
+}
+function walkStreet(items){
+ const sorted=items.slice().sort((a,b)=>{
+  const x=parseAddress(a.address).house,y=parseAddress(b.address).house;
+  if(!Number.isFinite(x))return Number.isFinite(y)?1:0;
+  if(!Number.isFinite(y))return -1;
+  return x-y;
+ });
+ const at=sorted.filter(o=>parseAddress(o.address).house===HOME.house);
+ const lower=sorted.filter(o=>parseAddress(o.address).house<HOME.house).reverse();
+ const upper=sorted.filter(o=>parseAddress(o.address).house>HOME.house);
+ const other=sorted.filter(o=>!Number.isFinite(parseAddress(o.address).house));
+ const nearLower=!upper.length || (lower.length && HOME.house-parseAddress(lower[0].address).house<=parseAddress(upper[0].address).house-HOME.house);
+ return [...at,...(nearLower?[...lower,...upper]:[...upper,...lower]),...other];
+}
+function route(items){
+ const groups=new Map();
+ items.forEach(o=>{const s=parseAddress(o.address).street;if(!groups.has(s))groups.set(s,[]);groups.get(s).push(o);});
+ return [...groups.keys()].sort((a,b)=>a===b?0:a===HOME.street?-1:b===HOME.street?1:a.localeCompare(b,"en",{sensitivity:"base"})).flatMap(s=>walkStreet(groups.get(s)));
+}
+function distance(a,b){
+ if(a.street===b.street && a.house===b.house)return {drive:0,walk:0};
+ if(a.street===b.street && Number.isFinite(a.house)&&Number.isFinite(b.house)){
+  const d=Math.abs(a.house-b.house);
+  return {drive:Math.min(5,Math.max(1,Math.round(d/60))),walk:Math.min(15,Math.max(1,Math.round(d/18)))};
+ }
+ return {drive:3,walk:8};
+}
+function matchesDate(o){
+ if(dateFilter==="all")return true;
+ if(dateFilter==="unscheduled")return !o.deliveryDate;
+ return o.deliveryDate===dateFilter;
+}
+function filteredOrders(){return state.orders.filter(matchesDate);}
+function mapURL(o){
+ const address=o.address.includes(",")?o.address:o.address+", Cumming, GA";
+ return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(address);
+}
+function fullMapURL(orders){
+ const loc=o=>o.address.includes(",")?o.address:o.address+", Cumming, GA";
+ const home="2850 Gainesway Court, Cumming, GA";
+ const pts=orders.slice(0,4).map(loc);
+ const u=new URL("https://www.google.com/maps/dir/");
+ u.searchParams.set("api","1");u.searchParams.set("origin",home);
+ u.searchParams.set("destination",pts[pts.length-1]);
+ if(pts.length>1)u.searchParams.set("waypoints",pts.slice(0,-1).join("|"));
+ u.searchParams.set("travelmode",travelMode==="drive"?"driving":"walking");
+ return u.toString();
+}
+
+
+function btn(label,action,id="",cls="small",extra=""){
+ return '<button type="button" class="btn '+cls+'" data-action="'+action+'" data-id="'+esc(id)+'" '+extra+'>'+label+'</button>';
+}
+function orderCard(o,index=0,travelText=""){
+ const compact=o.done || o.paused;
+ return '<article class="stop '+(o.done?"done ":"")+(index===1&&!compact?"next":"")+'" data-order="'+esc(o.id)+'">'+
+ '<div class="stop-main">'+
+ (!o.paused?'<input class="check" type="checkbox" data-check="'+esc(o.id)+'" '+(o.done?"checked":"")+' aria-label="'+(o.done?"Reopen":"Mark delivered")+': '+esc(o.address)+'">':"")+
+ '<div class="details"><div class="title-row"><h3>'+esc(o.address)+'</h3>'+(index?'<span class="step">#'+index+'</span>':o.paused?'<span class="badge neutral">Skipped</span>':'<span class="badge paid">Delivered</span>')+'</div>'+
+ '<div class="customer">'+esc(o.customer)+demo(o)+'</div>'+
+ '<div class="product">'+esc(productText(o))+(o.woodType?' <span class="muted" style="font-weight:400">· '+esc(o.woodType)+'</span>':"")+'</div>'+
+ '<div class="meta"><span>'+icon("clock")+esc(schedule(o))+'</span><span>'+(o.stacking?"Stacking requested":"Drop-off only")+'</span></div>'+
+ (o.paused&&o.pausedReason?'<div class="note"><b>Skip</b>'+esc(o.pausedReason)+'</div>':"")+
+ (o.notes?'<div class="note"><b>Note</b>'+esc(o.notes)+'</div>':"")+
+ '</div></div>'+
+ '<div class="stop-foot"><div class="left"><span>'+esc(money(o.price))+'</span>'+payBadge(o)+'</div><a class="btn small" href="'+esc(mapURL(o))+'" target="_blank" rel="noopener noreferrer">'+icon("pin")+'Directions</a></div>'+
+ '<div class="actions">'+btn("Edit","edit",o.id)+btn(editingNote===o.id?"Close note":"Notes","note",o.id)+
+ (o.done?btn("Reopen","reopen",o.id):btn(o.paused?"Resume":"Skip","skip",o.id))+
+ (status(o)!=="paid"?btn("Pay","pay",o.id):"")+'</div>'+
+ (editingNote===o.id?'<div class="inline-note"><label for="inline-note">Customer notes · saves as you type</label><textarea id="inline-note" data-note="'+esc(o.id)+'" maxlength="2000" placeholder="Gate, drop-off spot, stacking instructions…">'+esc(o.notes)+'</textarea></div>':"")+
+ '</article>';
+}
+function progressHTML(){
+ const list=filteredOrders(), active=list.filter(o=>!o.paused);
+ const done=active.filter(o=>o.done).length, total=active.length;
+ const pct=total?Math.round(done/total*100):0;
+ const ordered=route(active.filter(o=>!o.done));
+ let prev=HOME,remaining=0;
+ ordered.forEach(o=>{const p=parseAddress(o.address);remaining+=distance(prev,p)[travelMode];prev=p;});
+ if(ordered.length)remaining+=distance(prev,HOME)[travelMode];
+ const s=summary(list);
+ return '<div class="hero-art"></div><div class="hero-top"><div><div class="eyebrow">'+esc(new Date().toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric",timeZone:"America/New_York"}))+'</div><h2>Delivery run</h2></div><div class="percent">'+pct+'<small>%</small></div></div>'+
+ '<div class="bar" role="progressbar" aria-label="Delivery progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div class="fill" style="width:'+pct+'%"></div></div>'+
+ '<div class="hero-bottom"><span><strong>'+done+' of '+total+'</strong> delivered</span><span>~'+remaining+' min '+(travelMode==="drive"?"drive":"walk")+' remaining</span></div>'+
+ '<div class="hero-stats"><div><strong>'+(total-done)+'</strong><span>To deliver</span></div><div><strong>'+active.filter(o=>!o.done&&o.stacking).length+'</strong><span>To stack</span></div><div><strong>'+owedSummary(s)+'</strong><span>Payment due</span></div></div>';
+}
+function renderDeliveries(){
+ const list=filteredOrders();
+ const active=route(list.filter(o=>!o.paused));
+ const remaining=active.filter(o=>!o.done||fading.has(o.id));
+ const delivered=list.filter(o=>o.done&&!o.paused&&!fading.has(o.id));
+ const paused=list.filter(o=>o.paused);
+ const dates=[...new Set(state.orders.map(o=>o.deliveryDate).filter(Boolean))].sort();
+ if(!dates.includes(today()))dates.unshift(today());
+ let html='<section class="hero" id="hero" aria-label="Delivery progress">'+progressHTML()+'</section>'+
+ '<div class="quick">'+btn(icon("plus")+"Add order","add","","primary")+btn(icon("qr")+"Show Customer","customer")+'</div>'+
+ '<div class="section-head"><h2>Our route</h2><span class="sub">'+remaining.filter(o=>!o.done).length+' remaining</span></div>'+
+ '<div class="route-controls"><div class="grow"><select id="date-filter" aria-label="Filter by delivery date"><option value="all">All deliveries</option>'+
+ dates.map(d=>'<option value="'+esc(d)+'" '+(dateFilter===d?"selected":"")+'>'+(d===today()?"Today · ":"")+esc(day(d))+'</option>').join("")+
+ '<option value="unscheduled" '+(dateFilter==="unscheduled"?"selected":"")+'>Not scheduled</option></select></div>'+
+ '<div class="travel-select"><select id="travel-mode" aria-label="Travel time estimates"><option value="drive" '+(travelMode==="drive"?"selected":"")+'>Driving times</option><option value="walk" '+(travelMode==="walk"?"selected":"")+'>Walking times</option></select></div></div>'+
+ '<div class="origin"><span>'+icon("home")+'</span><div>Start at <strong>2850 Gainesway Court</strong><div class="muted" style="font-size:11px">Creekstone Estates · Cumming, GA</div></div></div>';
+ let prev=HOME;
+ if(remaining.length){
+  html+='<ol class="stops" id="route-list">';
+  remaining.forEach((o,i)=>{
+   const p=parseAddress(o.address),time=distance(prev,p)[travelMode];prev=p;
+   html+='<li class="stop-item '+(fading.has(o.id)?"fading":"")+'" data-item="'+esc(o.id)+'"><div class="travel">'+icon(travelMode==="drive"?"truck":"walk")+(time===0?"Same location":"~"+time+" min "+(travelMode==="drive"?"drive":"walk"))+(i===0?" from home base":" from previous stop")+'</div>'+orderCard(o,i+1)+'</li>';
+  });
+  html+='</ol><div class="return">'+icon("home")+'Return to home base · ~'+distance(prev,HOME)[travelMode]+' min</div>';
+  const open=remaining.filter(o=>!o.done);
+  if(open.length)html+='<div style="margin-top:14px"><a class="btn" style="width:100%" target="_blank" rel="noopener noreferrer" href="'+esc(fullMapURL(open))+'">'+icon("pin")+(open.length>4?"Open next 4 stops in Maps":"Open route in Maps")+'</a></div>';
+ }else if(active.length){
+  html+='<div class="empty"><h3>All delivered!</h3><p>Every delivery on this route is done. Great work, team.</p></div>';
+ }else{
+  html+='<div class="empty"><h3>No deliveries here</h3><p>Add an order or choose another delivery date.</p></div>';
+ }
+ if(paused.length)html+='<details class="secondary-list" data-details="paused" open><summary>Skipped deliveries <span class="count">'+paused.length+'</span></summary><div class="mini-list">'+paused.map(o=>orderCard(o)).join("")+'</div></details>';
+ if(delivered.length)html+='<details class="secondary-list" data-details="delivered"><summary>Completed deliveries <span class="count">'+delivered.length+'</span></summary><div class="mini-list">'+delivered.map(o=>orderCard(o)).join("")+'</div></details>';
+ html+='<div class="actions" style="border:0;padding:15px 0 0;background:none">'+btn(icon("undo")+"Undo last","undo","","")+btn("Reset delivered","reset")+'</div>';
+ html+='<p class="hint" style="text-align:center">Travel times are rough estimates. Add a city to addresses outside Cumming, GA.</p>';
+ return html;
+}
+function billingOrder(o){
+ return '<div class="customer-order"><div class="row"><div><strong>'+esc(productText(o))+'</strong><div class="hint">'+esc(o.address)+'</div></div>'+payBadge(o)+'</div>'+
+ '<dl class="bill-grid"><div><dt>Order price</dt><dd>'+esc(money(o.price))+'</dd></div><div><dt>Amount owed</dt><dd>'+esc(owed(o)===null?"Not set":money(owed(o)))+'</dd></div>'+
+ '<div><dt>Delivery</dt><dd>'+esc(schedule(o))+'<br><span class="muted">'+(o.done?"Delivered":o.paused?"Skipped":"Pending")+'</span></dd></div>'+
+ '<div><dt>'+(o.paidStatus==="paid"?"Payment":"Payment due")+'</dt><dd>'+esc(o.paidStatus==="paid"?((o.paymentMethod||"Method not recorded")+(o.lastPaidDate?" · "+day(o.lastPaidDate):"")):(o.dueDate?day(o.dueDate):"No due date"))+'</dd></div></dl>'+
+ (o.notes?'<div class="note" style="margin:0 0 10px"><b>Note</b>'+esc(o.notes)+'</div>':"")+
+ '<div class="actions">'+btn("Edit","edit",o.id)+(o.paidStatus==="paid"?btn("Mark unpaid","unpaid",o.id):btn("Mark paid","markpaid",o.id,"small primary")+btn("Show pay","pay",o.id))+'</div></div>';
+}
+function billRows(){
+ const q=search.trim().toLowerCase();
+ let list=state.orders.filter(o=>{
+  if(q && ![o.customer,o.address,o.productName,o.woodType,o.notes].join(" ").toLowerCase().includes(q))return false;
+  if(billFilter==="unpaid")return status(o)!=="paid";
+  if(["paid","due","overdue"].includes(billFilter))return status(o)===billFilter;
+  return true;
+ });
+ const rank={overdue:0,due:1,paid:2};
+ list=list.slice().sort((a,b)=>rank[status(a)]-rank[status(b)]);
+ if(!list.length)return '<div class="empty"><h3>No matching orders</h3><p>Try another search or add a new order.</p></div>';
+ if(billMode==="orders")return list.map(o=>'<article class="card bill"><div class="customer"><strong style="color:#fff;font-size:16px">'+esc(o.customer)+'</strong>'+demo(o)+'</div>'+billingOrder(o)+'</article>').join("");
+ const groups=new Map();
+ list.forEach(o=>{const k=customerKey(o);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(o);});
+ return [...groups.values()].map(g=>{
+  const first=g[0],all=state.orders.filter(o=>customerKey(o)===customerKey(first)),s=summary(all);
+  return '<article class="card bill"><div class="row"><div><h3>'+esc(first.customer)+'</h3><div class="customer" style="margin-top:5px">'+all.length+(all.length===1?" order":" orders")+demo(first)+'</div></div><div style="text-align:right"><strong>'+owedSummary(s)+'</strong><div class="hint">owed</div></div></div>'+
+  g.map(billingOrder).join("")+
+  '<div class="actions">'+btn(icon("plus")+"New order for customer","repeat",first.id)+'</div></article>';
+ }).join("");
+}
+function renderBilling(){
+ const s=summary(state.orders);
+ const customers=new Set(state.orders.map(customerKey)).size;
+ return '<div class="panel-title row"><div><h2>Customers &amp; billing</h2><p class="sub">'+customers+(customers===1?" customer":" customers")+' · '+state.orders.length+(state.orders.length===1?" order":" orders")+'</p></div></div>'+
+ '<div class="stats"><div class="stat"><strong>'+owedSummary(s)+'</strong><span>Total owed · '+s.unpaid+' unpaid</span></div><div class="stat green"><strong>'+esc(money(s.collected))+'</strong><span>Collected · '+s.paid+' paid</span></div>'+
+ '<div class="stat red"><strong>'+esc(money(s.overdue))+'</strong><span>Overdue</span></div><div class="stat"><strong>'+s.unknown+'</strong><span>Unpaid · price not set</span></div></div>'+
+ (state.orders.some(o=>o.isDemo)?'<div class="notice"><strong>Includes demo orders.</strong> Demo orders have no prices. Remove them in Prices when you are ready.</div>':"")+
+ '<div class="quick" style="margin-top:0;margin-bottom:15px">'+btn(icon("plus")+"Add order","add","","primary")+btn(icon("qr")+"Show Customer","customer")+'</div>'+
+ '<input class="search" id="search" type="search" aria-label="Search customers and orders" placeholder="Search customers, addresses, notes…" value="'+esc(search)+'">'+
+ '<div class="filters" aria-label="Payment filters">'+[["all","All"],["unpaid","Unpaid"],["due","Due"],["overdue","Overdue"],["paid","Paid"]].map(([k,l])=>'<button type="button" data-action="billfilter" data-id="'+k+'" aria-pressed="'+(billFilter===k)+'">'+l+'</button>').join("")+'</div>'+
+ '<div class="section-head"><span class="sub">'+(billMode==="customers"?"Grouped by customer":"Individual orders")+'</span>'+btn(billMode==="customers"?"View by order":"View by customer","billmode")+'</div>'+
+ '<div id="bill-rows">'+billRows()+'</div>';
+}
+function priceValue(v){return v===null?"":String(v);}
+function renderSettings(){
+ const demoCount=state.orders.filter(o=>o.isDemo).length;
+ return '<div class="panel-title"><h2>Products &amp; prices</h2><p class="sub">Set your prices here. Changes save automatically.</p></div>'+
+ '<div class="notice">Prices haven\'t been decided yet. Leave a price blank to show <strong>Ask for price</strong> to customers.</div>'+
+ state.products.map(p=>'<div class="card"><div class="product-setting"><label class="field"><span>Product</span><input data-product="'+esc(p.id)+'" data-field="name" value="'+esc(p.name)+'" maxlength="60" required></label>'+
+ '<label class="field"><span>Price per unit</span><span class="price-input"><input type="number" inputmode="decimal" min="0" max="1000000" step="0.01" data-product="'+esc(p.id)+'" data-field="price" value="'+priceValue(p.price)+'" placeholder="—"></span></label>'+
+ btn("×","removeproduct",p.id,"",'aria-label="Remove '+esc(p.name)+'" '+(state.products.length===1?"disabled":""))+'</div></div>').join("")+
+ btn(icon("plus")+"Add product","addproduct","","")+
+ '<div class="card section-gap"><label class="field"><span>Stacking fee per order</span><span class="price-input"><input id="stacking-price" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" value="'+priceValue(state.stackingPrice)+'" placeholder="—"></span></label><p class="hint">Enter $0 if stacking is included. Leave blank until you decide.</p></div>'+
+ '<div class="card"><h3 style="font-size:17px;margin-bottom:7px">Fill unpriced orders</h3><p class="hint">Changing these prices affects new orders. Existing order prices stay the same. Use this to fill in orders that don\'t have a price yet.</p><div style="margin-top:12px">'+btn("Apply to unpriced orders","applyprices","","")+'</div></div>'+
+ '<div class="section-gap panel-title"><h2>Data &amp; settings</h2><p class="sub">Saved only on this device and browser. It doesn\'t sync between phones.</p></div>'+
+ '<div class="card stack">'+btn("Export backup","export")+btn("Import backup","import")+'<input type="file" id="import-file" accept="application/json,.json" hidden>'+
+ '<p class="hint">Export a backup to keep your orders safe or move them to your brother\'s phone. Importing replaces the data on that phone.</p></div>'+
+ '<div class="card stack"><h3 style="font-size:17px">Demo orders</h3><p class="hint">'+(demoCount?demoCount+" demo "+(demoCount===1?"order is":"orders are")+" loaded. Removing them won't affect real orders.":"No demo orders are loaded.")+'</p>'+
+ (demoCount?btn("Remove demo orders","cleardemo","","danger"):btn("Restore demo orders","restoredemo"))+'</div>';
+}
+function priceOption(name,value){
+ return '<div class="price-option"><span>'+esc(name)+'</span><strong class="'+(value===null?"unset":"")+'">'+esc(value===null?"Ask for price":money(value))+'</strong></div>';
+}
+function renderCustomer(){
+ const o=payOrder?find(payOrder):null;
+ let html='<div class="toolbar">'+btn(icon("back")+"Back to dashboard","back","","")+'</div>'+
+ '<header class="brand pay-header"><div class="brand-mark"></div><div><div class="kicker">Fire Bros · Firewood Delivery</div><h1>PAY <em>HERE</em></h1><p class="brand-sub">Thanks for keeping the fire going!</p></div></header>';
+ if(o){
+  html+='<section class="card pay-amount"><div class="kicker">'+(o.isDemo?"Demo order · ":"")+'Your order</div><h2 style="font-size:21px">'+esc(productText(o))+'</h2>'+
+  (o.woodType?'<p class="sub">'+esc(o.woodType)+'</p>':"")+(o.stacking?'<p class="sub">Includes stacking</p>':"")+
+  '<strong>'+esc(o.paidStatus==="paid"?"Paid":o.price===null?"Price TBD":money(o.price))+'</strong><p class="sub">'+(o.paidStatus==="paid"?"Thank you — this order is paid.":o.price===null?"We'll confirm your price.":"Amount due")+'</p></section>';
+ }else{
+  html+='<section class="card compact-menu"><div class="menu-list">'+state.products.map(p=>'<div><span>'+esc(p.name)+'</span><strong class="'+(p.price===null?"unset":"")+'">'+esc(p.price===null?"Ask for price":money(p.price))+'</strong></div>').join("")+
+  '<div><span>Stacking service</span><strong class="'+(state.stackingPrice===null?"unset":"")+'">'+esc(state.stackingPrice===null?"Ask for price":state.stackingPrice===0?"Included":money(state.stackingPrice)+" per order")+'</strong></div></div></section>';
+ }
+ html+='<p class="sub" style="text-align:center;margin:15px 0 11px">Scan either code with your phone camera to pay.</p>'+
+ '<article class="payment-card zelle"><div class="pay-card-head"><div><h2>Zelle</h2><p class="payment-name">Dalton Overholser</p><p class="payment-detail">404-550-6523</p></div>'+btn("Copy","copy","zelle","small")+'</div><img src="./qr-zelle.png" width="648" height="812" alt="Zelle payment QR code for Dalton Overholser"></article>'+
+ '<article class="payment-card venmo"><div class="pay-card-head"><div><h2>Venmo</h2><p class="payment-name">Dalton Overholser</p><p class="payment-detail">@Dalton_013</p></div>'+btn("Copy","copy","venmo","small")+'</div><img src="./qr-venmo.png" width="898" height="1079" alt="Venmo payment QR code for Dalton Overholser"></article>'+
+ '<p class="sub" style="text-align:center;margin:18px 0">Cash and checks are welcome too.</p>'+
+ (o?'<div style="margin-bottom:10px">'+btn("View firewood menu","customer","","")+ '</div>':'')+
+ btn(icon("back")+"Back to dashboard","back","","primary")+
+ '<footer><strong>FIRE BROS</strong> · Serving Creekstone Estates</footer>';
+ return html;
+}
+function render(){
+ const opened=[...document.querySelectorAll("[data-details][open]")].map(d=>d.dataset.details);
+ const closed=[...document.querySelectorAll("[data-details]:not([open])")].map(d=>d.dataset.details);
+ const customer=view==="customer";
+ $("admin").hidden=customer;$("payment-view").hidden=!customer;$("nav").hidden=customer;
+ document.body.classList.toggle("customer-view",customer);
+ if(customer)$("payment-view").innerHTML=renderCustomer();
+ else $("panel").innerHTML=view==="billing"?renderBilling():view==="settings"?renderSettings():renderDeliveries();
+ document.querySelectorAll("[data-details]").forEach(d=>{if(opened.includes(d.dataset.details))d.open=true;else if(closed.includes(d.dataset.details))d.open=false;});
+ document.querySelectorAll("[data-view]").forEach(b=>{if(b.dataset.view===view)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
+ const unpaid=state.orders.filter(o=>status(o)!=="paid").length;
+ $("nav-badge").hidden=!unpaid;$("nav-badge").textContent=unpaid;
+ $("footer").textContent="";
+ $("footer").innerHTML='Saved on this device only · No automatic resets<br><strong>FIRE BROS</strong> · Firewood Delivery · Creekstone Estates';
+ markupLogos();updateUndo();
+}
+function go(next){
+ if(next==="customer"&&view!=="customer")previousView=view;
+ editingNote=null;view=next;if($("toast"))$("toast").classList.remove("show");render();window.scrollTo({top:0,behavior:"instant"});
+}
+function owedSummary(s){
+ if(!s.unknown)return esc(money(s.owed));
+ if(s.owed===0)return "TBD";
+ return esc(money(s.owed))+" + ?";
+}
+
+
+const dialog=$("dialog");
+function openDialog(content){
+ dialog.innerHTML='<div class="dialog-inner">'+content+'</div>';
+ if(!dialog.open)dialog.showModal();
+ markupLogos();
+}
+function closeDialog(){if(dialog.open)dialog.close();}
+dialog.addEventListener("close",()=>{
+ if(dialog.open)return;
+ document.body.append($("toast"));
+ dialog.innerHTML="";
+ if(pendingUpdate)applyUpdate();
+});
+function dialogHead(title){return '<div class="dialog-head"><h2>'+esc(title)+'</h2><button type="button" class="close" data-action="close" aria-label="Close">×</button></div>';}
+function confirmDialog(title,message,label,fn){
+ openDialog(dialogHead(title)+'<p class="sub">'+esc(message)+'</p><div class="dialog-actions">'+btn("Cancel","close","","")+btn(esc(label),"confirm","","primary")+'</div>');
+ $confirm=fn;
+}
+let $confirm=null;
+function inputField(label,name,value,type="text",attrs="",full=false){
+ return '<label class="field '+(full?"full":"")+'"><span>'+label+'</span><input name="'+name+'" type="'+type+'" value="'+esc(value)+'" '+attrs+'></label>';
+}
+function options(items,selected){return items.map(([v,l])=>'<option value="'+esc(v)+'" '+(String(v)===String(selected)?"selected":"")+'>'+esc(l)+'</option>').join("");}
+function calculated(productId,quantity,stacking){
+ const p=state.products.find(x=>x.id===productId);
+ if(!p || p.price===null || !Number.isInteger(quantity)||quantity<1)return null;
+ if(stacking&&state.stackingPrice===null)return null;
+ return Math.round((p.price*quantity+(stacking?state.stackingPrice:0))*100)/100;
+}
+function orderForm(existing=null,repeat=false){
+ const editing=!!existing&&!repeat;
+ const p=state.products[0];
+ const o=existing?clone(existing):{id:"",customer:"",address:"",productId:p.id,productName:p.name,quantity:1,woodType:"",stacking:false,deliveryDate:today(),deliveryWindow:"Flexible",price:null,paidStatus:"due",dueDate:"",paymentMethod:"",lastPaidDate:"",notes:"",paused:false,pausedReason:"",done:false,isDemo:false};
+ if(!existing)o.price=calculated(o.productId,o.quantity,o.stacking);
+ if(repeat){
+  o.id="";o.productId=p.id;o.productName=p.name;o.quantity=1;o.woodType="";o.stacking=false;
+  o.deliveryDate=today();o.deliveryWindow="Flexible";o.price=calculated(p.id,1,false);
+  o.paidStatus="due";o.dueDate="";o.paymentMethod="";o.lastPaidDate="";o.done=false;o.paused=false;o.pausedReason="";o.isDemo=false;
+ }
+ let products=state.products.map(p=>[p.id,p.name+(p.price===null?"":" — "+money(p.price))]);
+ if(!state.products.some(p=>p.id===o.productId))products.push([o.productId,o.productName+" (previous product)"]);
+ const windows=["Flexible","Morning · 9 AM–12 PM","Afternoon · 1–4 PM","Evening · 4–7 PM"];
+ if(o.deliveryWindow&&!windows.includes(o.deliveryWindow))windows.push(o.deliveryWindow);
+ openDialog(dialogHead(editing?"Edit order":"New order")+
+ '<form id="order-form"><div class="form-grid">'+
+ inputField("Customer name","customer",o.customer,"text",'required maxlength="100" autocomplete="off" placeholder="Customer name"',true)+
+ inputField("Delivery address","address",o.address,"text",'required maxlength="200" autocomplete="off" placeholder="e.g. 2860 Gainesway Court"',true)+
+ '<label class="field"><span>Product</span><select name="productId" required>'+options(products,o.productId)+'</select></label>'+
+ inputField("Quantity","quantity",o.quantity,"number",'required min="1" max="9999" step="1" inputmode="numeric"')+
+ '<label class="field"><span>Wood type <span class="muted" style="display:inline;font-weight:400">(optional)</span></span><input name="woodType" list="wood-types" maxlength="80" value="'+esc(o.woodType)+'" placeholder="Any wood"><datalist id="wood-types"><option value="Oak"><option value="Hickory"><option value="Mixed hardwood"><option value="Cherry"><option value="Maple"></datalist></label>'+
+ '<div class="field"><span class="label" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px">Stacking requested?</span><div class="segment"><label><input type="radio" name="stacking" value="no" '+(!o.stacking?"checked":"")+'><span>No</span></label><label><input type="radio" name="stacking" value="yes" '+(o.stacking?"checked":"")+'><span>Yes</span></label></div></div>'+
+ inputField("Delivery date","deliveryDate",o.deliveryDate,"date")+
+ '<label class="field"><span>Time window</span><input name="deliveryWindow" list="time-windows" maxlength="100" value="'+esc(o.deliveryWindow)+'" placeholder="Flexible or custom"><datalist id="time-windows">'+windows.map(w=>'<option value="'+esc(w)+'"></option>').join("")+'</datalist></label>'+
+ '<label class="field"><span>Total order price</span><span class="price-input"><input name="price" type="number" inputmode="decimal" min="0" max="1000000" step=".01" value="'+priceValue(o.price)+'" placeholder="Not set"></span></label>'+
+ '<label class="field"><span>Payment status</span><select name="paidStatus">'+options([["due","Due"],["paid","Paid"],["overdue","Overdue"]],o.paidStatus)+'</select></label>'+
+ '<p class="hint full" style="margin-top:-8px">Total for the whole order. Fills in from your saved prices, or enter a custom amount. <button type="button" id="use-catalog" style="border:0;background:none;color:#ffad80;padding:0;text-decoration:underline">Use saved prices</button></p>'+
+ inputField("Payment due date (optional)","dueDate",o.dueDate,"date")+
+ '<label class="field"><span>Payment method</span><select name="paymentMethod">'+options([["","Not recorded"],["Zelle","Zelle"],["Venmo","Venmo"],["Cash","Cash"],["Check","Check"]],o.paymentMethod)+'</select></label>'+
+ '<label class="field full"><span>Delivery status</span><select name="deliveryStatus">'+options([["pending","Pending delivery"],["paused","Skipped / paused"],["done","Delivered"]],o.paused?"paused":o.done?"done":"pending")+'</select></label>'+
+ '<div class="full" id="pause-field" '+(!o.paused?"hidden":"")+'>'+inputField("Reason for skipping (optional)","pausedReason",o.pausedReason,"text",'maxlength="300"')+'</div>'+
+ '<label class="field full"><span>Notes</span><textarea name="notes" maxlength="2000" placeholder="Drop-off location or stacking instructions">'+esc(o.notes)+'</textarea></label>'+
+ '<p class="hint full">Saved on this device only. Customers are grouped by name.</p></div>'+
+ '<p class="error-text" id="form-error" role="alert" hidden></p>'+
+ '<div class="dialog-actions">'+(editing?btn("Delete","delete",o.id,"danger"):btn("Cancel","close","",""))+'<button class="btn primary" type="submit">'+(editing?"Save changes":"Add order")+'</button></div></form>');
+ const form=$("order-form");
+ let manual=editing ? !(o.price===null || o.price===calculated(o.productId,o.quantity,o.stacking)) : false;
+ const f=n=>form.elements.namedItem(n);
+ function calc(){return calculated(f("productId").value,Number(f("quantity").value),form.querySelector('[name=stacking]:checked').value==="yes");}
+ form.addEventListener("input",e=>{
+  if(e.target.name==="price"){manual=true;return;}
+  if(["productId","quantity","stacking"].includes(e.target.name)&&!manual)f("price").value=priceValue(calc());
+  if(e.target.name==="deliveryStatus")$("pause-field").hidden=f("deliveryStatus").value!=="paused";
+ });
+ form.addEventListener("change",e=>{if(e.target.name==="deliveryStatus")$("pause-field").hidden=f("deliveryStatus").value!=="paused";});
+ $("use-catalog").onclick=()=>{manual=false;f("price").value=priceValue(calc());};
+ form.addEventListener("submit",e=>{
+  e.preventDefault();
+  const d=new FormData(form),get=k=>String(d.get(k)||"").trim();
+  const price=get("price")===""?null:Number(get("price"));
+  const quantity=Number(get("quantity"));
+  if(!get("customer")||!get("address")||!moneyOK(price)||!Number.isInteger(quantity)||quantity<1||quantity>9999){
+   $("form-error").hidden=false;$("form-error").textContent="Enter a customer, address, whole quantity, and a valid price.";return;
+  }
+  const product=state.products.find(p=>p.id===get("productId"));
+  const delivery=get("deliveryStatus"),paid=get("paidStatus");
+  const result={...o,id:editing?o.id:uid(),customer:get("customer"),address:get("address"),productId:get("productId"),
+   productName:product?product.name:o.productName,quantity,woodType:get("woodType"),stacking:get("stacking")==="yes",
+   deliveryDate:get("deliveryDate"),deliveryWindow:get("deliveryWindow"),price,paidStatus:paid,dueDate:get("dueDate"),
+   paymentMethod:get("paymentMethod"),lastPaidDate:paid==="paid"?(o.lastPaidDate||today()):"",
+   notes:get("notes"),paused:delivery==="paused",pausedReason:delivery==="paused"?get("pausedReason"):"",done:delivery==="done"};
+  if(editing&&!find(o.id)){closeDialog();toast("This order was removed in another tab.");return;}
+  change(editing?"edit order":"add order",()=>{
+   if(editing)state.orders=state.orders.map(x=>x.id===o.id?result:x);
+   else state.orders.push(result);
+  },null,false);
+  if(!editing&&!matchesDate(result))dateFilter="all";
+  closeDialog();render();toast(editing?"Order updated":"Order added",true);
+ });
+}
+function paymentDialog(o){
+ openDialog(dialogHead("Record payment")+'<p class="sub" style="margin-bottom:17px">'+esc(o.customer)+' · '+esc(productText(o))+'</p>'+
+ '<form id="payment-form"><div class="stack"><label class="field"><span>Total amount paid</span><span class="price-input"><input name="amount" type="number" inputmode="decimal" min="0" max="1000000" step=".01" required value="'+priceValue(o.price)+'" placeholder="Enter amount"></span></label>'+
+ '<label class="field"><span>Payment method</span><select name="method" required>'+options([["Zelle","Zelle"],["Venmo","Venmo"],["Cash","Cash"],["Check","Check"]],o.paymentMethod||"Zelle")+'</select></label></div>'+
+ '<div class="dialog-actions">'+btn("Cancel","close","","")+'<button class="btn primary" type="submit">Mark paid</button></div></form>');
+ $("payment-form").onsubmit=e=>{
+  e.preventDefault();const d=new FormData(e.target),amount=Number(d.get("amount"));
+  if(d.get("amount")===""||!moneyOK(amount))return;
+  change("mark paid",()=>{const x=find(o.id);if(x){x.price=amount;x.paidStatus="paid";x.paymentMethod=String(d.get("method"));x.lastPaidDate=today();}},null,false);
+  closeDialog();render();toast("Payment recorded",true);
+ };
+}
+function skipDialog(o){
+ openDialog(dialogHead("Skip delivery")+'<p class="sub" style="margin-bottom:16px">'+esc(o.address)+' will be left out of the route until you resume it.</p>'+
+ '<form id="skip-form">'+inputField("Reason (optional)","reason","","text",'maxlength="300" placeholder="Out of town, rescheduling…"')+
+ '<div class="dialog-actions">'+btn("Cancel","close","","")+'<button class="btn primary" type="submit">Skip delivery</button></div></form>');
+ $("skip-form").onsubmit=e=>{
+ e.preventDefault();const reason=String(new FormData(e.target).get("reason")||"").trim();
+ change("skip delivery",()=>{const x=find(o.id);if(x){x.paused=true;x.pausedReason=reason;}},null,false);
+ closeDialog();render();toast("Delivery skipped",true);
+ };
+}
+function complete(o,done){
+ change(done?"mark delivered":"reopen delivery",()=>{const x=find(o.id);if(x)x.done=done;},null,false);
+ if(done&&!reduced.matches){
+  const item=[...document.querySelectorAll("[data-item]")].find(n=>n.dataset.item===o.id);
+  if(item){
+   item.style.maxHeight=item.getBoundingClientRect().height+"px";
+   item.querySelector(".stop").classList.add("done");
+  }
+  const timer=setTimeout(()=>{
+   const el=[...document.querySelectorAll("[data-item]")].find(n=>n.dataset.item===o.id);
+   if(el){el.style.maxHeight="0px";el.classList.add("fading");}
+   fading.set(o.id,setTimeout(()=>{
+    fading.delete(o.id);
+    // Avoid interrupting someone typing a note or editing settings.
+    if(view==="deliveries"&&!editingNote)render();
+    else if(el&&el.isConnected)el.remove();
+   },450));
+  },180);
+  fading.set(o.id,timer);
+  const hero=$("hero");if(hero){hero.innerHTML=progressHTML();markupLogos();}
+ }else render();
+ toast(done?"Marked as delivered":"Delivery reopened",true);
+}
+function exportData(){
+ const payload=JSON.stringify({app:"Fire Bros",exportedAt:new Date().toISOString(),data:dataOnly()},null,2);
+ const url=URL.createObjectURL(new Blob([payload],{type:"application/json"}));
+ const a=document.createElement("a");a.href=url;a.download="fire-bros-backup-"+today()+".json";document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+ toast("Backup exported");
+}
+document.addEventListener("click",async e=>{
+ const nav=e.target.closest("[data-view]");
+ if(nav){if(nav.dataset.view==="customer")payOrder=null;go(nav.dataset.view);return;}
+ const b=e.target.closest("[data-action]");if(!b||b.disabled)return;
+ const action=b.dataset.action,id=b.dataset.id,o=find(id);
+ switch(action){
+ case "undo":undo();break;
+ case "refresh":refresh(false);break;
+ case "add":orderForm();break;
+ case "edit":if(o)orderForm(o);break;
+ case "repeat":if(o)orderForm(o,true);break;
+ case "close":closeDialog();break;
+ case "confirm":{const fn=$confirm;$confirm=null;closeDialog();if(fn)fn();break;}
+ case "delete":if(o)confirmDialog("Delete order?","Delete "+o.customer+"'s order at "+o.address+"? You can undo this.","Delete order",()=>{change("delete order",()=>{state.orders=state.orders.filter(x=>x.id!==id);});toast("Order deleted",true);});break;
+ case "note":editingNote=editingNote===id?null:id;render();if(editingNote)$("inline-note")?.focus();break;
+ case "skip":if(o){if(o.paused){change("resume delivery",()=>{const x=find(id);if(x){x.paused=false;x.pausedReason="";}});toast("Delivery resumed",true);}else skipDialog(o);}break;
+ case "reopen":if(o)complete(o,false);break;
+ case "customer":payOrder=null;go("customer");break;
+ case "pay":if(o){payOrder=id;go("customer");}break;
+ case "back":go(previousView||"deliveries");break;
+ case "markpaid":if(o)paymentDialog(o);break;
+ case "unpaid":if(o){change("mark unpaid",()=>{const x=find(id);if(x){x.paidStatus="due";x.paymentMethod="";x.lastPaidDate="";}});toast("Marked as due",true);}break;
+ case "billfilter":billFilter=id;render();break;
+ case "billmode":billMode=billMode==="customers"?"orders":"customers";render();break;
+ case "reset":{
+  const ids=filteredOrders().filter(x=>x.done).map(x=>x.id);
+  if(!ids.length){toast("No delivered orders to reset");break;}
+  confirmDialog("Reset delivered?","Move "+ids.length+" delivered "+(ids.length===1?"order":"orders")+" back to pending? Payments won't change.","Reset delivered",()=>{
+   change("reset delivered",()=>state.orders.forEach(x=>{if(ids.includes(x.id))x.done=false;}));toast("Deliveries reset",true);
+  });break;
+ }
+ case "addproduct":change("add product",()=>state.products.push({id:uid(),name:"New product",price:null}));break;
+ case "removeproduct":if(state.products.length>1)confirmDialog("Remove product?","Existing orders will keep this product. It will no longer appear for new orders.","Remove product",()=>{change("remove product",()=>{if(state.products.length>1)state.products=state.products.filter(p=>p.id!==id);});toast("Product removed",true);});break;
+ case "applyprices":{
+  const candidates=state.orders.map(o=>({o,p:calculated(o.productId,o.quantity,o.stacking)})).filter(x=>x.o.price===null&&x.p!==null);
+  if(!candidates.length){toast("No orders match fully set prices yet");break;}
+  confirmDialog("Apply saved prices?","Fill in prices for "+candidates.length+" unpriced "+(candidates.length===1?"order":"orders")+", including any unpriced demo orders. Existing prices won't change.","Apply prices",()=>{
+   change("apply prices",()=>state.orders.forEach(x=>{if(x.price===null){const p=calculated(x.productId,x.quantity,x.stacking);if(p!==null)x.price=p;}}));toast("Prices applied",true);
+  });break;
+ }
+ case "cleardemo":confirmDialog("Remove demo orders?","Remove all demo orders? Your real orders and prices will stay.","Remove demos",()=>{change("remove demo orders",()=>{state.orders=state.orders.filter(x=>!x.isDemo);});toast("Demo orders removed",true);});break;
+ case "restoredemo":confirmDialog("Restore demo orders?","Add the sample delivery orders again?","Restore demos",()=>{change("restore demo orders",()=>SEED.forEach(s=>{if(!find(s.id))state.orders.push(clone(s));}));});break;
+ case "export":exportData();break;
+ case "import":$("import-file").click();break;
+ case "copy":{
+  const value=id==="zelle"?"404-550-6523":"@Dalton_013";
+  try{await navigator.clipboard.writeText(value);toast("Copied "+value);}catch(e){toast(value);}
+  break;
+ }
+ }
+});
+document.addEventListener("change",async e=>{
+ const t=e.target;
+ if(t.matches("[data-check]")){const o=find(t.dataset.check);if(o)complete(o,t.checked);return;}
+ if(t.id==="date-filter"){dateFilter=t.value;editingNote=null;render();return;}
+ if(t.id==="travel-mode"){travelMode=t.value;render();return;}
+ if(t.id==="import-file"&&t.files[0]){
+  try{
+   const file=t.files[0];if(file.size>5000000)throw new Error("Backup is too large");
+   const parsed=JSON.parse(await file.text());
+   if(parsed.app!=="Fire Bros"||!validData(parsed.data))throw new Error("Invalid backup");
+   confirmDialog("Import this backup?","This replaces all orders, products, and prices on this device with "+parsed.data.orders.length+" orders from the backup. You can undo it.","Import backup",()=>{
+    change("import backup",()=>{Object.assign(state,clone(parsed.data));state.seenSeeds=[...new Set([...state.seenSeeds,...SEED.map(s=>s.id)])];});toast("Backup imported",true);
+   });
+  }catch(err){toast("Couldn't import that file. Choose a Fire Bros backup.");}
+  t.value="";
+ }
+ if(t.matches('[data-product][data-field="name"]')&&!t.value.trim()){
+  const p=state.products.find(p=>p.id===t.dataset.product);if(p){change("rename product",()=>{state.products.find(x=>x.id===p.id).name="Unnamed product";});t.value="Unnamed product";}
+ }
+});
+document.addEventListener("input",e=>{
+ const t=e.target;
+ if(t.id==="search"){search=t.value;$("bill-rows").innerHTML=billRows();return;}
+ if(t.matches("[data-note]")){
+  const id=t.dataset.note;
+  change("edit note",()=>{const o=find(id);if(o)o.notes=t.value;},"note-"+id,false);
+  return;
+ }
+ if(t.matches("[data-product]")){
+  const id=t.dataset.product,field=t.dataset.field;
+  if(field==="price"){
+   const value=t.value===""?null:Number(t.value);
+   if(!moneyOK(value)||!t.validity.valid)return;
+   change("change product price",()=>{const p=state.products.find(p=>p.id===id);if(p)p.price=value;},"product-"+id+"-price",false);
+  }else if(t.value.trim()){
+   const value=t.value;
+   change("rename product",()=>{
+    const p=state.products.find(p=>p.id===id);if(p)p.name=value;
+    state.orders.forEach(o=>{if(o.productId===id)o.productName=value;});
+   },"product-"+id+"-name",false);
+  }
+  return;
+ }
+ if(t.id==="stacking-price"){
+  const value=t.value===""?null:Number(t.value);
+  if(moneyOK(value)&&t.validity.valid)change("change stacking price",()=>{state.stackingPrice=value;},"stacking-price",false);
+ }
+});
+
+
+let refreshing=false,pendingUpdate=false,registration=null,lastCheck=0;
+async function fetchFresh(path){
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),10000);
+ try{
+  const r=await fetch("./"+path+"?_="+Date.now(),{cache:"no-store",signal:controller.signal});
+  if(!r.ok)throw new Error("Request failed");
+  return await r.text();
+ }finally{clearTimeout(timer);}
+}
+function newer(html){
+ const m=html.match(/const APP_VERSION\s*=\s*["']([^"']+)["']/);
+ return !!m && m[1]>APP_VERSION;
+}
+function busyEditing(){
+ return !!document.querySelector("dialog[open]") || !!document.activeElement?.matches("input,textarea,select");
+}
+async function applyUpdate(){
+ if(busyEditing()){pendingUpdate=true;return;}
+ if(navigating)return;
+ navigating=true;
+ try{sessionStorage.setItem("fire-bros-view",JSON.stringify({view,previousView,payOrder}));}catch(e){}
+ if(registration){try{await Promise.race([registration.update(),new Promise(r=>setTimeout(r,1500))]);}catch(e){}}
+ const u=new URL("./",location.href);u.searchParams.set("r",String(Date.now()));
+ location.replace(u.toString());
+}
+let navigating=false;
+function mergeSeeds(data){
+ if(!Array.isArray(data))throw new Error("Invalid orders");
+ const additions=data.filter(o=>o&&!state.seenSeeds.includes(o.id));
+ const test={...state,orders:[...state.orders,...additions]};
+ if(!valid(test))throw new Error("Invalid orders");
+ const remoteExistingChanged=false;
+ syncExternal();
+ const fresh=data.filter(o=>!state.seenSeeds.includes(o.id));
+ if(fresh.length){
+  fresh.forEach(o=>{if(!find(o.id))state.orders.push(clone(o));if(!state.seenSeeds.includes(o.id))state.seenSeeds.push(o.id);});
+  persist();
+ }
+}
+async function refresh(auto=false){
+ if(!ready||refreshing)return;
+ refreshing=true;
+ const b=$("refresh"),label=b.querySelector("span");
+ if(!auto){b.disabled=true;b.classList.add("spin");label.textContent="Refreshing";}
+ $("refresh-error").hidden=true;
+ try{
+  lastCheck=Date.now();
+  const [html,raw]=await Promise.all([fetchFresh("index.html"),fetchFresh("stops.json")]);
+  syncExternal();
+  mergeSeeds(JSON.parse(raw));
+  if(newer(html)){await applyUpdate();return;}
+  if(!auto || (!busyEditing())){
+   const y=window.scrollY;render();if(auto)window.scrollTo({top:y,behavior:"instant"});
+  }
+  showSavedSafe();
+  if(!auto){label.textContent="Updated";$("announcer").textContent="Deliveries refreshed.";}
+ }catch(e){
+  if(!auto){$("refresh-error").hidden=false;$("refresh-error").textContent="Couldn't refresh. Your saved deliveries are still available on this device.";}
+ }finally{
+  refreshing=false;b.disabled=false;b.classList.remove("spin");
+  if(label.textContent==="Refreshing")label.textContent="Refresh";
+  setTimeout(()=>{if(!refreshing)label.textContent="Refresh";},1600);
+ }
+}
+function showSavedSafe(){
+ let ok=false;try{ok=!!localStorage.getItem(STORAGE_KEY);}catch(e){}
+ if(!document.querySelector(".saved.error") || ok)showSaved(ok || !document.querySelector(".saved.error"));
+}
+window.addEventListener("storage",e=>{
+ if((e.key===STORAGE_KEY||e.key===BACKUP_KEY||e.key===null)&&syncExternal()){
+  if(!busyEditing())render();
+  showSaved();updateUndo();
+ }
+});
+document.addEventListener("visibilitychange",()=>{
+ if(document.visibilityState==="visible"&&ready){
+  if(syncExternal()&&!busyEditing())render();
+  if(Date.now()-lastCheck>60000)refresh(true);
+ }
+});
+window.addEventListener("online",()=>{if(ready)refresh(true);});
+setInterval(()=>{if(document.visibilityState==="visible"&&ready)refresh(true);},10*60*1000);
+document.addEventListener("focusout",()=>{
+ setTimeout(()=>{if(pendingUpdate&&!busyEditing())applyUpdate();},300);
+});
+
+async function start(){
+ const local=readLocal();
+ const backup=await db("readonly");
+ const restored=newest(local,backup&&valid(backup)?backup:null);
+ if(restored)state=restored;
+ ready=true;
+ try{
+  const saved=JSON.parse(sessionStorage.getItem("fire-bros-view")||"null");
+  sessionStorage.removeItem("fire-bros-view");
+  if(saved&&["deliveries","billing","settings","customer"].includes(saved.view)){
+   view=saved.view;
+   previousView=["deliveries","billing","settings"].includes(saved.previousView)?saved.previousView:"deliveries";
+   payOrder=saved.payOrder||null;
+  }
+ }catch(e){}
+ if(!restored)persist();else showSaved();
+ render();
+ $("app").inert=false;
+ if("serviceWorker" in navigator){
+  const hadController=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register("./sw.js",{scope:"./",updateViaCache:"none"}).then(r=>{registration=r;}).catch(()=>{});
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{
+   if(hadController&&!navigating){
+    fetchFresh("index.html").then(html=>{if(newer(html))applyUpdate();}).catch(()=>{});
+   }
+  });
+ }
+ try{if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});}catch(e){}
+ refresh(true);
+}
+render();
+start();
+</script>
+</body>
+</html>
