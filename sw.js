@@ -1,4 +1,4 @@
-const APP_VERSION = "2026-12-30.1";
+const APP_VERSION = "2026-12-30.2";
 const PREFIX = "fire-bros-";
 const CACHE = PREFIX + APP_VERSION;
 const ASSETS = [
